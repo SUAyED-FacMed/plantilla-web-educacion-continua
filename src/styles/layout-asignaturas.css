@@ -1,6 +1,8 @@
 :root {
-  --layout-asignaturas-acento: #146f82;
-  --layout-asignaturas-acento-claro: #55bfd0;
+  /* Paleta Optativas (diap. 2) y títulos de Documento Página HTML (diap. 72) */
+  --layout-asignaturas-titulo1: #1a374d;
+  --layout-asignaturas-acento: #126e82;
+  --layout-asignaturas-acento-claro: #51c4d3;
   --layout-asignaturas-texto: #666666;
   --layout-asignaturas-cita: #e7e7e7;
   --layout-asignaturas-linea: #cdcccc50;
@@ -148,6 +150,10 @@ body.layout-asignaturas :where(h1, h2, h3, h4, h5, h6):not(.carta__titulo) {
   text-wrap: balance;
 }
 
+body.layout-asignaturas h1:not(.carta__titulo) {
+  color: var(--layout-asignaturas-titulo1) !important;
+}
+
 body.layout-asignaturas h1 {
   margin: 0;
   font-size: var(--main-heading-max, 1.25rem);
@@ -230,7 +236,7 @@ body.layout-asignaturas .carrusel .carrusel__slide-title {
 
 body.layout-asignaturas a,
 body.layout-asignaturas a.link {
-  color: rgb(49, 110, 110) !important;
+  color: var(--layout-asignaturas-acento) !important;
   text-decoration: none !important;
 }
 
@@ -288,46 +294,30 @@ body.layout-asignaturas .accordion-button:not(.collapsed) {
   color: #ffffff !important;
 }
 
-body.layout-asignaturas .resalta1,
-body.layout-asignaturas .resalta2,
-body.layout-asignaturas .resalta3,
-body.layout-asignaturas .resalta4,
-body.layout-asignaturas .resalta5 {
+/* Cuadros resaltados (diap. 73): máximo 4 tonos consecutivos de una sola escala.
+   Aqua: .resalta1-4 (claro → oscuro). Azul: .resalta-azul1-4 (claro → oscuro). */
+body.layout-asignaturas :is(.resalta1, .resalta2, .resalta3, .resalta4,
+  .resalta-azul1, .resalta-azul2, .resalta-azul3, .resalta-azul4) {
   padding: 20px;
-  margin: 10px;
+  margin: 20px 0;
 }
 
-body.layout-asignaturas .resalta1 {
-  background: #417084 !important;
-  color: #ffffff !important;
-  margin: 50px auto !important;
-}
-
-body.layout-asignaturas .resalta2 {
-  background: #72a9c0 !important;
+body.layout-asignaturas :is(.resalta1, .resalta2, .resalta3, .resalta4,
+  .resalta-azul1, .resalta-azul2, .resalta-azul3, .resalta-azul4),
+body.layout-asignaturas :is(.resalta1, .resalta2, .resalta3, .resalta4,
+  .resalta-azul1, .resalta-azul2, .resalta-azul3, .resalta-azul4) :is(p, li) {
   color: #ffffff !important;
 }
 
-body.layout-asignaturas .resalta3 {
-  background: #b8a9fd26 !important;
-  color: var(--layout-asignaturas-texto) !important;
-}
+body.layout-asignaturas .resalta1 { background: #65cbc7 !important; }
+body.layout-asignaturas .resalta2 { background: #49b4b0 !important; }
+body.layout-asignaturas .resalta3 { background: #2c9e98 !important; }
+body.layout-asignaturas .resalta4 { background: #108781 !important; }
 
-body.layout-asignaturas .resalta4 {
-  background: #e3f8f7 !important;
-  color: var(--layout-asignaturas-texto) !important;
-}
-
-body.layout-asignaturas .resalta5 {
-  background: #0070a8 !important;
-  color: var(--layout-asignaturas-texto) !important;
-}
-
-body.layout-asignaturas .resalta1 p,
-body.layout-asignaturas .resalta2 p,
-body.layout-asignaturas .resalta5 p {
-  color: #ffffff !important;
-}
+body.layout-asignaturas .resalta-azul1 { background: #2c71c7 !important; }
+body.layout-asignaturas .resalta-azul2 { background: #255392 !important; }
+body.layout-asignaturas .resalta-azul3 { background: #224478 !important; }
+body.layout-asignaturas .resalta-azul4 { background: #1b2643 !important; }
 
 body.layout-asignaturas .bibliografia--asignaturas {
   margin: 3.5rem auto 0;

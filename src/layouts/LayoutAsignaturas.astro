@@ -108,5 +108,7 @@ const licenciaturaEnfasis = licenciaturaPartes?.[2] ?? licenciaturaTexto;
 
     <Footer creditos={creditos} />
     <script is:inline src="/js/bootstrap.bundle.min.js"></script>
+    <!-- Lineamientos (diap. 101): todo enlace externo abre en pestaña nueva -->
+    <script is:inline>document.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; });</script>
   </body>
 </html>

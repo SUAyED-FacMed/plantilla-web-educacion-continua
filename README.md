@@ -64,7 +64,9 @@ import { siteConfig } from '@/config';
 
 ### LayoutAsignaturas
 
-- Variante con pleca de licenciatura, tema visual `#146F82` y tipografía de sistema.
+- Variante con pleca de licenciatura y tipografía de sistema, apegada a Lineamientos Optativas (Documento Página HTML): H1 `#1a374d` 20 px; H2–H5 `#126e82` 18.4 px.
+- Cuadros resaltados: máximo 4 tonos de una sola escala, aqua `.resalta1`–`.resalta4` o azul `.resalta-azul1`–`.resalta-azul4`.
+- Los enlaces externos se abren en pestaña nueva automáticamente.
 - Mantiene el mismo patrón de uso: se importan componentes dentro del layout.
 - Para el bloque de fuentes con la apariencia de asignaturas, usa `Bibliografia` con `variante="asignaturas"`.
 

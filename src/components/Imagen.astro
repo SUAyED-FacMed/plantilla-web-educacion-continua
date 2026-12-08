@@ -36,7 +36,7 @@ const processedPie = pie ? wrapUrlsInSpans(pie) : '';
     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
   />
   {pie && (
-    <figcaption class="imagen-caption" set:html={processedPie} />
+    <figcaption class="imagen-caption text-break" set:html={processedPie} />
   )}
 </figure>
 
