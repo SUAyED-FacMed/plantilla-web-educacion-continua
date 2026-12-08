@@ -24,7 +24,7 @@ export interface ConfigHotspot {
  * 4. Usa el componente: <Hotspot config={tuConfigHotspot} />
  * 
  * Posiciones de los pins:
- * - Se definen con `top` y `left` en porcentaje (ej: '20%', '5%')
+ * - `top` y `left` (en %) marcan el CENTRO del punto sobre la imagen (no la esquina)
  * - Esto te permite posicionar cada pin exactamente donde lo necesites sobre la imagen
  * - Los valores son relativos al contenedor de la imagen (0% = arriba/izquierda, 100% = abajo/derecha)
  */

@@ -384,3 +384,10 @@ body.layout-asignaturas .bibliografia--asignaturas .bibliografia__cita {
     max-width: calc(100% - 4.75rem);
   }
 }
+
+/* Ajustes locales a recursos CRM (no se edita el CSS del CRM para poder actualizarlo):
+   el fichero hereda tipografía y color de texto de la página. */
+body.layout-asignaturas section.fichero-vert[id^='fichero-vert-'] {
+  font-family: inherit;
+  color: var(--layout-asignaturas-texto);
+}

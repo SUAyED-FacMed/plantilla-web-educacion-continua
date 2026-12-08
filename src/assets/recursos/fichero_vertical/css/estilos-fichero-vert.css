@@ -4,24 +4,37 @@ section.fichero-vert[id^='fichero-vert-'] {
 	--color-recurso: #7e07e4;
 	--color-recurso: #94c57e;
 	--color-recurso: #0069d9;
+
 	font-family: 'Open Sans', sans-serif;
+	font-weight: 300;
+	line-height: 1.65rem;
+	font-size: 1.25em;
+	color: #333333;
+
 	text-align: left;
-	font-size: 1em;
-	color: #000;
-	font-weight: 400;
+
 	overflow: hidden;
 	width: min(1100px, 85%);
 	box-shadow: 0 0 0 10px #fff, 0 15px 50px;
-	margin: 3em auto;
-	line-height: 1.8em;
+	margin: 2em auto;
 	background: var(--fondo-activo);
 	display: flex;
+	flex-direction: column;
 	user-select: none;
 	-webkit-user-select: none;
 	-khtml-user-select: none;
 	-moz-user-select: -moz-none;
 	-ms-user-select: none;
 	-o-user-select: none;
+}
+
+section.fichero-vert[id^='fichero-vert-']>h2 {
+	text-align: center;
+}
+
+section.fichero-vert[id^='fichero-vert-'] .contenidofv {
+	display: flex;
+
 }
 
 section.fichero-vert[id^='fichero-vert-'] .fichero-vert-tabs {
@@ -43,6 +56,7 @@ section.fichero-vert[id^='fichero-vert-'] .fichero-vert-item:last-child {
 section.fichero-vert[id^='fichero-vert-'] .fichero-vert-item__label {
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 	margin: 0;
 	padding: 0.55em;
 	cursor: pointer;
@@ -106,40 +120,45 @@ section.fichero-vert[id^='fichero-vert-'] .fichero-vert-tabs .fichero-vert-tab {
 
 section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content>article.fichero-vert-item.fichero-vert-active>div>p {
 	-webkit-animation-name: content;
-	        animation-name: content;
+	animation-name: content;
 	-webkit-animation-direction: normal;
-	        animation-direction: normal;
+	animation-direction: normal;
 	-webkit-animation-duration: 0.3s;
-	        animation-duration: 0.3s;
+	animation-duration: 0.3s;
 	-webkit-animation-timing-function: ease-in-out;
-	        animation-timing-function: ease-in-out;
+	animation-timing-function: ease-in-out;
 	-webkit-animation-iteration-count: 1;
-	        animation-iteration-count: 1;
+	animation-iteration-count: 1;
+}
+
+section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content {
+	width: 100%;
 }
 
 section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content .imagenPie {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	margin-bottom: 1em;
+	margin: 0 0 1em 0;
 }
 
 section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content .imagenPie img {
-	width: 100%;
-	max-width: 500px;
+	width: min(500px, 100%);
 }
 
-section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content .imagenPie p {
-	font-size: 0.75em;
+section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content .imagenPie img+figcaption {
+	width: 90%;
+	font-size: 0.75rem;
 	text-align: center;
-	margin-top: 20px;
+	margin-top: 0.5rem;
 	overflow-wrap: anywhere;
+	line-height: 1rem;
 }
 
 section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content ul,
 section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content ol {
 	-webkit-margin-start: 0;
-	        margin-inline-start: 0;
+	margin-inline-start: 0;
 }
 
 @-webkit-keyframes content {
@@ -266,15 +285,15 @@ section.fichero-vert[id^='fichero-vert-'] .fichero-vert+p {
 	section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content ul,
 	section.fichero-vert[id^='fichero-vert-'] .fichero-vert-content ol {
 		-webkit-margin-start: -1em;
-		        margin-inline-start: -1em;
+		margin-inline-start: -1em;
 	}
 }
 
 @media (min-width: 767px) {
 	section.fichero-vert[id^='fichero-vert-'] .fichero-vert-tabs {
 		display: flex;
-		background: #447fff1a;
 		flex-direction: column;
+		flex-basis: 15%;
 	}
 
 	section.fichero-vert[id^='fichero-vert-'] .fichero-vert-tabs .fichero-vert-tab {
@@ -303,10 +322,11 @@ section.fichero-vert[id^='fichero-vert-'] .fichero-vert+p {
 		color: var(--color-recurso);
 		transition: all .5s;
 		font-weight: bold;
+		padding: 0 1em;
 	}
 
 	section.fichero-vert[id^='fichero-vert-'] .fichero-vert-item {
-		padding: 1.4em;
+		padding: 0 1.4em;
 		display: none;
 		border: none;
 		background: var(--fondo-activo);

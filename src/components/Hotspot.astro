@@ -1,77 +1,177 @@
 ---
+// Hot spot (equivalente al RC06 del CRM) con el patrón probado en correcciones-uapas
+// (GUIA_ACTUALIZACION_RECURSOS.md, «Fosas extracraneales»): el tooltip del CRM se corta y
+// se desplaza en móvil, así que aquí:
+// - imagen y marcadores comparten un lienzo con la proporción de la imagen; el pie queda fuera;
+// - top/left de cada punto son el CENTRO del marcador, en % del lienzo;
+// - cada marcador es un <button> de 44 × 44 px con aria-expanded/aria-controls;
+// - el contenido abre en un <dialog> centrado en el viewport: cierra con ×, clic fuera y Esc.
 import { Image } from 'astro:assets';
-import type { ConfigHotspot, PuntoHotspot } from '@/config/hotspots';
-import '@/styles/hotspot.css';
+import type { ConfigHotspot } from '@/config/hotspots';
 
 interface Props {
   config: ConfigHotspot;
+  titulo?: string;
+  pie?: string; // HTML permitido
   ancho?: string;
   alto?: string;
   class?: string;
 }
 
-const { config, ancho, alto, class: className = '' } = Astro.props;
+const { config, titulo, pie, ancho, alto, class: className = '' } = Astro.props;
 const { id, imagen, altImagen, puntos } = config;
-
-// Construir clases de Tailwind para dimensiones
-const dimensionClasses = [
-  ancho || '',
-  alto || '',
-  className
-].filter(Boolean).join(' ');
+const clases = ['hotspot-rc06', ancho, alto, className].filter(Boolean).join(' ');
 ---
 
-<!-- hotspot -->
-<section class={`hotspot mb-5 ${dimensionClasses}`} id={id}>
-  <div class="container">
-    <Image
-      src={imagen}
-      alt={altImagen}
-      widths={[400, 600, 800]}
-      sizes="(max-width: 768px) 80vw, 650px"
-    />
-    <div class="all-tooltip">
-      {puntos.map((punto) => {
-        const tooltipContent = `<h1>${punto.titulo}</h1>${punto.contenido}`;
-        return (
-          <div class="hotspot-point" data-tooltip-id={punto.id}>
-            <div
-              tabindex={punto.id}
-              class="pin"
-              data-bs-toggle="tooltip"
-              data-bs-placement={punto.placement || 'top'}
-              data-bs-custom-class="custom-tooltip"
-              data-bs-html="true"
-              style={`top: ${punto.top}; left: ${punto.left};`}
-              set:html={`<span style="display:none" data-tooltip-content>${tooltipContent}</span>`}
-            >
-            </div>
-          </div>
-        );
-      })}
+<section class={clases} id={id}>
+  {titulo && <h2 set:html={titulo} />}
+  <figure class="hotspot-rc06__figura">
+    <div class="hotspot-rc06__lienzo" style={`aspect-ratio: ${imagen.width} / ${imagen.height};`}>
+      <Image src={imagen} alt={altImagen} title={altImagen} widths={[400, 650, 900]} sizes="(max-width: 768px) 92vw, 650px" />
+      {puntos.map((punto) => (
+        <button
+          type="button"
+          class="hotspot-rc06__pin"
+          style={`top: ${punto.top}; left: ${punto.left};`}
+          aria-label={`${punto.id}. ${punto.titulo}`}
+          aria-expanded="false"
+          aria-controls={`${id}-dialogo-${punto.id}`}
+          data-dialogo={`${id}-dialogo-${punto.id}`}
+        >
+          <span aria-hidden="true"></span>
+        </button>
+      ))}
     </div>
-  </div>
+    {pie && <figcaption class="text-break" set:html={pie} />}
+  </figure>
+
+  {puntos.map((punto) => (
+    <dialog class="hotspot-rc06__dialogo" id={`${id}-dialogo-${punto.id}`} aria-labelledby={`${id}-dialogo-${punto.id}-t`}>
+      <button type="button" class="hotspot-rc06__cerrar" aria-label="Cerrar">×</button>
+      <h3 id={`${id}-dialogo-${punto.id}-t`} set:html={punto.titulo} />
+      <div set:html={punto.contenido} />
+    </dialog>
+  ))}
 </section>
 
-
-<script define:vars={{ id }}>
-  // Inicializar tooltips de Bootstrap para este hotspot
-  document.addEventListener('DOMContentLoaded', function() {
-    if (typeof bootstrap !== 'undefined') {
-      const hotspot = document.querySelector(`section.hotspot#${id}`);
-      if (hotspot) {
-        const pins = hotspot.querySelectorAll('.pin[data-bs-toggle="tooltip"]');
-        pins.forEach(pin => {
-          // Obtener el contenido del tooltip desde el elemento oculto
-          const contentSpan = pin.querySelector('[data-tooltip-content]');
-          if (contentSpan) {
-            pin.setAttribute('data-bs-title', contentSpan.innerHTML);
-          }
-          // Inicializar el tooltip
-          new bootstrap.Tooltip(pin);
-        });
-      }
-    }
-  });
+<script is:inline define:vars={{ id }}>
+  (() => {
+    const raiz = document.getElementById(id);
+    raiz.querySelectorAll('.hotspot-rc06__pin').forEach((pin) => {
+      const dialogo = document.getElementById(pin.dataset.dialogo);
+      pin.addEventListener('click', () => {
+        dialogo.showModal();
+        pin.setAttribute('aria-expanded', 'true');
+      });
+      dialogo.addEventListener('close', () => pin.setAttribute('aria-expanded', 'false'));
+      dialogo.querySelector('.hotspot-rc06__cerrar').addEventListener('click', () => dialogo.close());
+      // Clic en el fondo (fuera de la caja): el target es el propio <dialog>.
+      dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
+    });
+  })();
 </script>
-<!-- fin hotspot -->
+
+<style is:global>
+  .hotspot-rc06 {
+    width: min(650px, 100%);
+    margin: 2rem auto;
+  }
+  .hotspot-rc06__figura {
+    margin: 0;
+  }
+  .hotspot-rc06__lienzo {
+    position: relative;
+    width: 100%;
+  }
+  .hotspot-rc06__lienzo > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hotspot-rc06__figura > figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: center;
+  }
+  .hotspot-rc06__pin {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px; /* top/left marcan el centro */
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+  .hotspot-rc06__pin:focus-visible {
+    outline: 3px solid #1a374d;
+    outline-offset: 2px;
+  }
+  /* Señal visual del CRM: punto rojo con efecto sonar. */
+  .hotspot-rc06__pin > span,
+  .hotspot-rc06__pin > span::before,
+  .hotspot-rc06__pin > span::after {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #f01b18;
+  }
+  .hotspot-rc06__pin > span::before,
+  .hotspot-rc06__pin > span::after {
+    content: "";
+    animation: hotspot-rc06-sonar 1s ease-out infinite;
+  }
+  .hotspot-rc06__pin > span::after {
+    animation-delay: 0.5s;
+  }
+  @keyframes hotspot-rc06-sonar {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(3); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hotspot-rc06__pin > span::before,
+    .hotspot-rc06__pin > span::after { animation: none; }
+  }
+  .hotspot-rc06__dialogo {
+    position: fixed;
+    inset: 0;
+    margin: auto; /* resets globales le quitan el centrado nativo */
+    width: calc(100vw - 2rem);
+    max-width: 32rem;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: 1.5rem 1.25rem 1.25rem;
+    border: 0;
+    border-radius: 8px;
+    background: #f2f4f4;
+    color: #444444;
+    box-shadow: 2px 4px 1rem rgb(0 0 0 / 0.35);
+  }
+  .hotspot-rc06__dialogo::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+  .hotspot-rc06__dialogo h3 {
+    margin: 0 2rem 0.75rem 0;
+  }
+  .hotspot-rc06__dialogo :last-child {
+    margin-bottom: 0;
+  }
+  .hotspot-rc06__cerrar {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: #1a374d;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+</style>

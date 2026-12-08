@@ -1,4 +1,9 @@
-* {
+/* * {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+} */
+section.hotspot[id^='hotspot'] {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
@@ -8,13 +13,21 @@ section.hotspot[id^='hotspot'] {
 	--color-cita: #eee;
 	--color-sonar: #f01b18;
 	--tam-sonar: 15px;
-	/* font-family: 'Open Sans', sans-serif; */
-	font-size: 1em;
+
+	font-family: 'Open Sans', sans-serif;
+	font-weight: 300;
+	line-height: 1.65rem;
+	font-size: 1.25em;
+	color: #333333;
+
 	-webkit-user-select: none;
 	-moz-user-select: -moz-none;
 	-ms-user-select: none;
 	-o-user-select: none;
 	user-select: none;
+	/* width: 80%; */
+	/* max-width: 650px; */
+	width: min(650px, 80%);
 	margin: 2em auto;
 }
 
@@ -26,9 +39,24 @@ section.hotspot[id^='hotspot'] .container {
 	box-shadow: 0 0 0 10px #fff, 0 15px 50px;
 }
 
+section.hotspot[id^='hotspot'] .container>h2 {
+	font-weight: bold;
+	text-align: center;
+	margin-bottom: 1em;
+}
+
 section.hotspot[id^='hotspot'] .container img {
 	height: 100%;
 	width: 100%;
+	margin: 1rem auto;
+}
+section.hotspot[id^='hotspot'] .container img+figcaption {
+	width: 90%;
+	font-size: 0.75rem;
+	text-align: center;
+	margin: 0.5rem auto;
+	overflow-wrap: anywhere;
+	line-height: 1rem;
 }
 
 section.hotspot[id^='hotspot'] .all-tooltip {
@@ -41,7 +69,7 @@ section.hotspot[id^='hotspot'] .all-tooltip {
 
 section.hotspot[id^='hotspot'] .tooltip {
 	opacity: 1;
-	position: static;
+	position: absolute;
 }
 
 section.hotspot[id^='hotspot'] .tooltip-content {
@@ -70,7 +98,7 @@ section.hotspot[id^='hotspot'] .tooltip-content .arrow {
 }
 
 section.hotspot[id^='hotspot'] .tooltip-content .content h2 {
-	font-size: 1em;
+	font-size: 1.3em;
 }
 
 section.hotspot[id^='hotspot'] .tooltip-content .content p {
@@ -111,39 +139,49 @@ section.hotspot[id^='hotspot'] .pin:after {
 	animation: efecto-sonar 1s 0.5s ease-out infinite;
 }
 
-section.hotspot[id^='hotspot'] .tooltip-1 .pin {
-	top: 20%;
+section.hotspot[id^='hotspot'] .tooltip-1 {
+	top: 36%;
 	left: 5%;
 }
 
-section.hotspot[id^='hotspot'] .tooltip-2 .pin {
-	top: 30%;
+section.hotspot[id^='hotspot'] .tooltip-2 {
+	top: 40%;
 	left: 87%;
 }
 
-section.hotspot[id^='hotspot'] .tooltip-3 .pin {
+section.hotspot[id^='hotspot'] .tooltip-3 {
 	top: 80%;
 	left: 5%;
 }
 
-section.hotspot[id^='hotspot'] .tooltip-4 .pin {
+section.hotspot[id^='hotspot'] .tooltip-4 {
 	top: 73%;
 	left: 35%;
 }
 
-section.hotspot[id^='hotspot'] .tooltip-5 .pin {
-	top: 23%;
-	left: 68%;
+section.hotspot[id^='hotspot'] .tooltip-5 {
+	top: 43%;
+	left: 65%;
 }
 
-section.hotspot[id^='hotspot'] .tooltip-6 .pin {
-	top: 11%;
+section.hotspot[id^='hotspot'] .tooltip-6 {
+	top: 21%;
 	left: 32%;
 }
 
-section.hotspot[id^='hotspot'] .tooltip-7 .pin {
-	top: 73%;
+section.hotspot[id^='hotspot'] .tooltip-7 {
+	top: 69%;
 	left: 75%;
+}
+
+section.hotspot[id^='hotspot'] .tooltip-8 {
+	top: 23%;
+	left: 5%;
+}
+
+section.hotspot[id^='hotspot'] .tooltip-9 {
+	top: 93%;
+	left: 85%;
 }
 
 section.hotspot[id^='hotspot'] .pin:hover~.tooltip-content {

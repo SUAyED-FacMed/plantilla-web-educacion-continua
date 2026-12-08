@@ -1,5 +1,10 @@
 ---
-import '@/styles/fichero-vertical.css';
+// Fichero de conceptos vertical RC02 del CRM (https://crm.cuaed.unam.mx/), versión en src/assets/recursos/fichero_vertical.
+// Usa el CSS y JS del CRM sin editarlos.
+import '@/assets/recursos/fichero_vertical/css/all.css';
+import '@/assets/recursos/fichero_vertical/css/estilos-fichero-vert.css';
+import ficheroJs from '@/assets/recursos/fichero_vertical/js/fichero-vert.js?raw';
+
 interface ItemFichero {
   titulo: string;
   contenido: string; // HTML permitido
@@ -7,93 +12,50 @@ interface ItemFichero {
 
 interface Props {
   id: string;
+  titulo?: string;
   items: ItemFichero[];
 }
 
-const { id, items } = Astro.props;
+const { titulo, items } = Astro.props;
+// El CSS del CRM sólo aplica a ids que empiezan con "fichero-vert-".
+const id = Astro.props.id.startsWith('fichero-vert-') ? Astro.props.id : `fichero-vert-${Astro.props.id}`;
 ---
 
 <section class="fichero-vert" id={id}>
-  <section class="fichero-vert-tabs">
-    {items.map((item, index) => (
-      <button
-        class={`fichero-vert-tab ${index === 0 ? 'fichero-vert-active' : ''}`}
-        data-actab-group="0"
-        data-actab-id={index}
-      >
-        {item.titulo}
-      </button>
-    ))}
-  </section>
-  <section class="fichero-vert-content">
-    {items.map((item, index) => (
-      <article
-        class={`fichero-vert-item ${index === 0 ? 'fichero-vert-active' : ''}`}
-        data-actab-group="0"
-        data-actab-id={index}
-      >
-        <h4 class="fichero-vert-item__label">
-          {item.titulo}
-          <div class="icon">
-            <i class="fas fa-chevron-down"></i>
-          </div>
-        </h4>
-        <div class="fichero-vert-item__container" set:html={item.contenido} />
-      </article>
-    ))}
-  </section>
+  {titulo && <h2 set:html={titulo} />}
+  <div class="contenidofv">
+    <section class="fichero-vert-tabs">
+      {items.map((item, index) => (
+        <button
+          type="button"
+          class={`fichero-vert-tab ${index === 0 ? 'fichero-vert-active' : ''}`}
+          data-actab-group="0"
+          data-actab-id={index}
+          set:html={item.titulo}
+        />
+      ))}
+    </section>
+    <section class="fichero-vert-content">
+      {items.map((item, index) => (
+        <article
+          class={`fichero-vert-item ${index === 0 ? 'fichero-vert-active' : ''}`}
+          data-actab-group="0"
+          data-actab-id={index}
+        >
+          <h4 class="fichero-vert-item__label">
+            <Fragment set:html={item.titulo} />
+            <div class="icon">
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </div>
+          </h4>
+          <div class="fichero-vert-item__container" set:html={item.contenido} />
+        </article>
+      ))}
+    </section>
+  </div>
 </section>
 
-<script define:vars={{ id }}>
-  function ficheroVertical(idFichero) {
-    const labelsVert = document.querySelectorAll(`section.fichero-vert#${idFichero} .fichero-vert-item__label`);
-    const tabsVert = document.querySelectorAll(`section.fichero-vert#${idFichero} .fichero-vert-tab`);
-
-    function toggleShow() {
-      const target = this;
-      const item = target.classList.contains("fichero-vert-tab")
-        ? target
-        : target.parentElement;
-      const group = item.dataset.actabGroup;
-      const clickedId = item.dataset.actabId;
-
-      tabsVert.forEach(function (tab) {
-        if (tab.dataset.actabGroup === group) {
-          if (tab.dataset.actabId === clickedId) {
-            tab.classList.add("fichero-vert-active");
-          } else {
-            tab.classList.remove("fichero-vert-active");
-          }
-        }
-      });
-
-      labelsVert.forEach(function (label) {
-        const tabItem = label.parentElement;
-
-        if (tabItem.dataset.actabGroup === group) {
-          if (tabItem.dataset.actabId === clickedId) {
-            tabItem.classList.add("fichero-vert-active");
-          } else {
-            tabItem.classList.remove("fichero-vert-active");
-          }
-        }
-      });
-    }
-
-    labelsVert.forEach(function (label) {
-      label.addEventListener("click", toggleShow);
-    });
-
-    tabsVert.forEach(function (tab) {
-      tab.addEventListener("click", toggleShow);
-    });
-  }
-
-  // Inicializar cuando el DOM esté listo
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => ficheroVertical(id));
-  } else {
-    ficheroVertical(id);
-  }
+<script is:inline set:html={ficheroJs}></script>
+<script is:inline define:vars={{ id }}>
+  ficheroVertical(id);
 </script>
-

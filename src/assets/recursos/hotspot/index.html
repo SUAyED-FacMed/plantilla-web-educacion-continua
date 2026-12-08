@@ -4,14 +4,16 @@
 <head>
 	<meta charset="UTF-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Hotspot V7.0</title>
+	<meta name="description" content="CUAED">
+	<meta name="keywords" content="CUAED">
+	<meta name="author" content="CUAED">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 	<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css?family=Raleway:400,500,700" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css?family=Muli" rel="stylesheet">
 	<link rel="stylesheet" href="css/bootstrap.min.css">
 	<script src="js/bootstrap.bundle.min.js"></script>
 	<link rel="stylesheet" href="css/estilos-hot-spot.css">
+	<title>Hotspot 7.1</title>
 	<style>
 		.custom-tooltip {
 			--bs-tooltip-bg: var(--bs-gray-200);
@@ -21,10 +23,7 @@
 			-webkit-filter: drop-shadow(2px 4px 0.5rem #444);
 			filter: drop-shadow(2px 4px 0.5rem #444);
 
-			font-family: Gotham, "Helvetica Neue", Helvetica, Arial, sans-serif;
-			font-size: 1em;
-
-			min-width: 300px;
+			width: min(400px, 90%);
 			-webkit-user-select: none;
 			-moz-user-select: -moz-none;
 			-ms-user-select: none;
@@ -32,15 +31,18 @@
 			user-select: none;
 		}
 
-		.custom-tooltip>.tooltip-inner>h1,
-		.custom-tooltip>.tooltip-inner>p,
-		.custom-tooltip>.tooltip-inner>ul,
-		.custom-tooltip>.tooltip-inner>ol {
+		.custom-tooltip>.tooltip-inner>* {
 			text-align: left;
 			color: #444444;
+			font-weight: 300;
+			font-size: 1.25em;
 		}
 
-		.custom-tooltip>.tooltip-inner>h1 {
+		.custom-tooltip>.tooltip-inner>p {
+			margin-bottom: 0;
+		}
+
+		.custom-tooltip>.tooltip-inner>h3 {
 			font-size: 1.5em;
 			font-weight: 600;
 		}
@@ -50,30 +52,26 @@
 <body>
 	<section class="hotspot" id="hotspot1">
 		<div class="container">
+			<h2>Título 1</h2>
 			<img src="img/esquema_01.png">
+			<figcaption>
+				(s. a.) (s. f.). Lorem consectetur. [fotografía]. Tomada de https://www.lorem.es/ipsum+lorem
+			</figcaption>
 			<div class="all-tooltip">
 				<div class="tooltip tooltip-1">
-					<div tabindex="1" class="pin" data-bs-toggle="tooltip" data-bs-placement="top"
-						data-bs-custom-class="custom-tooltip" data-bs-html="true"
-						data-bs-title="<h1>Spot 1</h1><ul><li>Lorem ipsum dolor sit amet consectetur adipisicing.</li><li>Nulla illum mollitia placeat! Id, est dignissimos.</li></ul>">
+					<div tabindex="1" class="pin" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip" data-bs-html="true" data-bs-title="<h3>Spot 1</h3><ul><li>Lorem ipsum dolor sit amet consectetur adipisicing.</li><li>Nulla illum mollitia placeat! Id, est dignissimos.</li></ul>">
 					</div>
 				</div>
 				<div class="tooltip tooltip-2">
-					<div tabindex="2" class="pin" data-bs-toggle="tooltip" data-bs-placement="top"
-						data-bs-custom-class="custom-tooltip" data-bs-html="true"
-						data-bs-title="<h1>Spot 2</h1><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit, natus.</p><p>Lorem ipsum dolor sit amet consectetur.</p>">
+					<div tabindex="2" class="pin" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip" data-bs-html="true" data-bs-title="<h3>Spot 2</h3><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui perferendis consequatur consequuntur fugit quis impedit ipsum ipsa voluptate ad deleniti non, officiis optio saepe sapiente esse cumque fuga, tenetur iusto.</p>">
 					</div>
 				</div>
 				<div class="tooltip tooltip-3">
-					<div tabindex="3" class="pin" data-bs-toggle="tooltip" data-bs-placement="top"
-						data-bs-custom-class="custom-tooltip" data-bs-html="true"
-						data-bs-title="<h1>Spot 3</h1><p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nam ratione velit unde hic vel.<p>">
+					<div tabindex="3" class="pin" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip" data-bs-html="true" data-bs-title="<h3>Spot 3</h3><p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nam ratione velit unde hic vel.<p>">
 					</div>
 				</div>
 				<div class="tooltip tooltip-4">
-					<div tabindex="4" class="pin" data-bs-toggle="tooltip" data-bs-placement="top"
-						data-bs-custom-class="custom-tooltip" data-bs-html="true"
-						data-bs-title="<h1>Spot 4</h1><ol><li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, praesentium voluptates?</li><li>Cumque nesciunt dolor doloremque dolores quasi consequatur ducimus, veniam quas !</li></ol>">
+					<div tabindex="4" class="pin" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip" data-bs-html="true" data-bs-title="<h3>Spot 4</h3><ol><li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, praesentium voluptates?</li><li>Cumque nesciunt dolor doloremque dolores quasi consequatur ducimus, veniam quas !</li></ol>">
 					</div>
 				</div>
 			</div>
@@ -81,24 +79,24 @@
 	</section>
 	<section class="hotspot" id="hotspot2">
 		<div class="container">
+			<h2>Título 2</h2>
+			<div>
 			<img src="img/img_02.jpg">
+			<figcaption>
+				(s. a.) (s. f.). Lorem consectetur. [fotografía]. Tomada de https://www.lorem.es/ipsum+lorem
+			</figcaption>
+			</div>
 			<div class="all-tooltip">
 				<div class="tooltip tooltip-5">
-					<div tabindex="5" class="pin" data-bs-toggle="tooltip" data-bs-placement="top"
-						data-bs-custom-class="custom-tooltip" data-bs-html="true"
-						data-bs-title="<h1>Spot 1</h1><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit, natus.</p><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae officiis distinctio deserunt explicabo, aliquid id.</p>">
+					<div tabindex="5" class="pin" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip" data-bs-html="true" data-bs-title="<h3>Spot 1</h3><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit, natus.</p><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae officiis distinctio deserunt explicabo, aliquid id.</p>">
 					</div>
 				</div>
 				<div class="tooltip tooltip-6">
-					<div tabindex="6" class="pin" data-bs-toggle="tooltip" data-bs-placement="top"
-						data-bs-custom-class="custom-tooltip" data-bs-html="true"
-						data-bs-title="<h1>Spot 2</h1><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit, natus.</p><p>Lorem ipsum dolor sit amet consectetur.</p>">
+					<div tabindex="6" class="pin" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip" data-bs-html="true" data-bs-title="<h3>Spot 2</h3><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit, natus.</p><p>Lorem ipsum dolor sit amet consectetur.</p>">
 					</div>
 				</div>
 				<div class="tooltip tooltip-7">
-					<div tabindex="7" class="pin" data-bs-toggle="tooltip" data-bs-placement="top"
-						data-bs-custom-class="custom-tooltip" data-bs-html="true"
-						data-bs-title="<h1>Spot 3</h1><p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatibus molestiae accusantium magni ex numquam eveniet, doloremque dolores impedit beatae quas!</p>">
+					<div tabindex="7" class="pin" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip" data-bs-html="true" data-bs-title="<h3>Spot 3</h3><p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatibus molestiae accusantium magni ex numquam eveniet, doloremque dolores impedit beatae quas!</p>">
 					</div>
 				</div>
 			</div>
